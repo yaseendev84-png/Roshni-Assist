@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+chroma_db/
+365 Eletric AI Assistent Project (Student)/
+*.pdf
+*.zip
+*.rar
