@@ -58,7 +58,9 @@ def _pack(blocks):
 
 def load_chunks(kb_dir=KB_DIR):
     chunks = []
-    for path in sorted(Path(kb_dir).glob("*.md")):
+    # normally the files are in knowledge_base/; also accept the numbered files next to this script
+    paths = sorted(Path(kb_dir).glob("0*.md")) or sorted(Path(__file__).parent.glob("0*.md"))
+    for path in paths:
         text = path.read_text(encoding="utf-8")
         title_match = re.search(r"^#\s+(.+)$", text, re.M)
         title = title_match.group(1).strip() if title_match else path.stem
